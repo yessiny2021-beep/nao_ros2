@@ -1,0 +1,22 @@
+# Build directories
+build/
+install/
+log/
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Backup files
+*~
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

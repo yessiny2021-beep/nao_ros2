@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<trajectory_execution>
+    <controller_management_strategy name="default_management_strategy"/>
+    <trajectory_execution>
+        <execution_duration_monitoring>
+            <expected_goal_execution_duration>10</expected_goal_execution_duration>
+            <goal_duration_margin_factor>1.5</goal_duration_margin_factor>
+        </execution_duration_monitoring>
+    </trajectory_execution>
+    <allowed_execution_duration_scaling>0.5 1.5</allowed_execution_duration_scaling>
+    <allowed_goal_duration_margin>0.5</allowed_goal_duration_margin>
+</trajectory_execution>

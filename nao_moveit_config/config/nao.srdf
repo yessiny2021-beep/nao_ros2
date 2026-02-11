@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="nao">
+    <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="torso"/>
+    
+    <!-- Head Group -->
+    <group name="head">
+        <joint name="HeadYaw"/>
+        <joint name="HeadPitch"/>
+    </group>
+
+    <!-- Left Arm Group -->
+    <group name="left_arm">
+        <joint name="LShoulderPitch"/>
+        <joint name="LShoulderRoll"/>
+        <joint name="LElbowYaw"/>
+        <joint name="LElbowRoll"/>
+        <joint name="LWristYaw"/>
+        <joint name="LHand"/>
+    </group>
+
+    <!-- Right Arm Group -->
+    <group name="right_arm">
+        <joint name="RShoulderPitch"/>
+        <joint name="RShoulderRoll"/>
+        <joint name="RElbowYaw"/>
+        <joint name="RElbowRoll"/>
+        <joint name="RWristYaw"/>
+        <joint name="RHand"/>
+    </group>
+
+    <!-- Left Leg Group -->
+    <group name="left_leg">
+        <joint name="LHipYawPitch"/>
+        <joint name="LHipRoll"/>
+        <joint name="LHipPitch"/>
+        <joint name="LKneePitch"/>
+        <joint name="l_ankle_pitch_joint"/>
+        <joint name="LAnkleRoll"/>
+    </group>
+
+    <!-- Right Leg Group -->
+    <group name="right_leg">
+        <joint name="RHipYawPitch"/>
+        <joint name="RHipRoll"/>
+        <joint name="RHipPitch"/>
+        <joint name="RKneePitch"/>
+        <joint name="r_ankle_pitch_joint"/>
+        <joint name="RAnkleRoll"/>
+    </group>
+
+    <!-- Both Arms Group -->
+    <group name="both_arms">
+        <group name="left_arm"/>
+        <group name="right_arm"/>
+    </group>
+
+    <!-- Both Legs Group -->
+    <group name="both_legs">
+        <group name="left_leg"/>
+        <group name="right_leg"/>
+    </group>
+
+    <!-- Full Body Group -->
+    <group name="body">
+        <group name="left_arm"/>
+        <group name="right_arm"/>
+        <group name="left_leg"/>
+        <group name="right_leg"/>
+        <group name="head"/>
+    </group>
+
+    <!-- End Effectors -->
+    <end_effector name="left_hand" parent_link="l_wrist" group="left_arm"/>
+    <end_effector name="right_hand" parent_link="r_wrist" group="right_arm"/>
+
+    <!-- Collision Pairs to Disable - Adjacent Links -->
+    <disable_collisions link1="torso" link2="Neck" reason="Adjacent"/>
+    <disable_collisions link1="torso" link2="LPelvis" reason="Adjacent"/>
+    <disable_collisions link1="torso" link2="RPelvis" reason="Adjacent"/>
+    <disable_collisions link1="torso" link2="LShoulder" reason="Adjacent"/>
+    <disable_collisions link1="torso" link2="RShoulder" reason="Adjacent"/>
+    
+    <disable_collisions link1="Neck" link2="Head" reason="Adjacent"/>
+    
+    <disable_collisions link1="LPelvis" link2="LHip" reason="Adjacent"/>
+    <disable_collisions link1="LHip" link2="LThigh" reason="Adjacent"/>
+    <disable_collisions link1="LThigh" link2="LTibia" reason="Adjacent"/>
+    <disable_collisions link1="LTibia" link2="l_ankle_pitch_link" reason="Adjacent"/>
+    <disable_collisions link1="l_ankle_pitch_link" link2="l_ankle" reason="Adjacent"/>
+    
+    <disable_collisions link1="RPelvis" link2="RHip" reason="Adjacent"/>
+    <disable_collisions link1="RHip" link2="RThigh" reason="Adjacent"/>
+    <disable_collisions link1="RThigh" link2="RTibia" reason="Adjacent"/>
+    <disable_collisions link1="RTibia" link2="r_ankle_pitch_link" reason="Adjacent"/>
+    <disable_collisions link1="r_ankle_pitch_link" link2="r_ankle" reason="Adjacent"/>
+    
+    <disable_collisions link1="LShoulder" link2="LBicep" reason="Adjacent"/>
+    <disable_collisions link1="LBicep" link2="LElbow" reason="Adjacent"/>
+    <disable_collisions link1="LElbow" link2="LForeArm" reason="Adjacent"/>
+    <disable_collisions link1="LForeArm" link2="l_wrist" reason="Adjacent"/>
+    
+    <disable_collisions link1="RShoulder" link2="RBicep" reason="Adjacent"/>
+    <disable_collisions link1="RBicep" link2="RElbow" reason="Adjacent"/>
+    <disable_collisions link1="RElbow" link2="RForeArm" reason="Adjacent"/>
+    <disable_collisions link1="RForeArm" link2="r_wrist" reason="Adjacent"/>
+</robot>

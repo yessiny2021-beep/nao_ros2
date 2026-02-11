@@ -1,0 +1,101 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+      
+    head_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      
+    left_leg_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+      
+    right_leg_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_state_broadcaster:
+  ros__parameters:
+    publish_rate: 50
+
+head_controller:
+  ros__parameters:
+    joints:
+      - HeadYaw
+      - HeadPitch
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_integration_in_goal_trajectories: true
+
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - LShoulderPitch
+      - LShoulderRoll
+      - LElbowYaw
+      - LElbowRoll
+      - LWristYaw
+      - LHand
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_integration_in_goal_trajectories: true
+
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - RShoulderPitch
+      - RShoulderRoll
+      - RElbowYaw
+      - RElbowRoll
+      - RWristYaw
+      - RHand
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_integration_in_goal_trajectories: true
+
+left_leg_controller:
+  ros__parameters:
+    joints:
+      - LHipYawPitch
+      - LHipRoll
+      - LHipPitch
+      - LKneePitch
+      - LAnklePitch
+      - LAnkleRoll
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_integration_in_goal_trajectories: true
+
+right_leg_controller:
+  ros__parameters:
+    joints:
+      - RHipYawPitch
+      - RHipRoll
+      - RHipPitch
+      - RKneePitch
+      - RAnklePitch
+      - RAnkleRoll
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    allow_integration_in_goal_trajectories: true
